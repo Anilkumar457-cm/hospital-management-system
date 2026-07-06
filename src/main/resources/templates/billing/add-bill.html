@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Generate Bill</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<h2>Generate Bill</h2>
+
+<form th:action="@{/billing/save}"
+      th:object="${billing}"
+      method="post">
+
+<label>Amount</label>
+
+<input type="number"
+       th:field="*{amount}">
+
+<br><br>
+
+<label>Status</label>
+
+<select th:field="*{paymentStatus}">
+<option value="PAID">PAID</option>
+<option value="PENDING">PENDING</option>
+</select>
+
+<br><br>
+
+<button type="submit">
+Save Bill
+</button>
+
+</form>
+
+</body>
+</html>

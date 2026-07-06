@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Book Appointment</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<h2>Book Appointment</h2>
+
+<form th:action="@{/appointment/save}"
+      th:object="${appointment}"
+      method="post">
+
+<label>Patient</label>
+
+<select name="patientId" required>
+
+<option value="">
+Select Patient
+</option>
+
+<option th:each="p : ${patients}"
+        th:value="${p.patientId}"
+        th:text="${p.patientName}">
+</option>
+
+</select>
+
+<br><br>
+
+<label>Doctor</label>
+
+<select name="doctorId" required>
+
+<option value="">
+Select Doctor
+</option>
+
+<option th:each="d : ${doctors}"
+        th:value="${d.doctorId}"
+        th:text="${d.doctorName}">
+</option>
+
+</select>
+
+<br><br>
+
+<label>Date</label>
+
+<input type="date"
+       th:field="*{appointmentDate}"
+       required>
+
+<br><br>
+
+<label>Time</label>
+
+<input type="time"
+       th:field="*{appointmentTime}"
+       required>
+
+<br><br>
+
+<label>Treatment Type</label>
+
+<select th:field="*{treatmentType}">
+
+<option value="General Checkup">
+General Checkup
+</option>
+
+<option value="Consultation">
+Consultation
+</option>
+
+<option value="Dental Checkup">
+Dental Checkup
+</option>
+
+<option value="Eye Checkup">
+Eye Checkup
+</option>
+
+<option value="Blood Test">
+Blood Test
+</option>
+
+<option value="ECG">
+ECG
+</option>
+
+</select>
+
+<br><br>
+
+<button type="submit">
+Book Appointment
+</button>
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Hospital Dashboard</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Hospital Management Dashboard</h1>
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Patients</h3>
+<h2 th:text="${totalPatients}"></h2>
+</div>
+
+<div class="card">
+<h3>Total Doctors</h3>
+<h2 th:text="${totalDoctors}"></h2>
+</div>
+
+<div class="card">
+<h3>Total Appointments</h3>
+<h2 th:text="${totalAppointments}"></h2>
+</div>
+
+<div class="card">
+<h3>Today's Appointments</h3>
+<h2 th:text="${todayAppointments}"></h2>
+</div>
+
+<div class="card">
+<h3>Completed</h3>
+<h2 th:text="${completedAppointments}"></h2>
+</div>
+
+<div class="card">
+<h3>Scheduled</h3>
+<h2 th:text="${scheduledAppointments}"></h2>
+</div>
+
+<div class="card revenue">
+<h3>Total Revenue</h3>
+<h2>
+₹ <span th:text="${totalRevenue}"></span>
+</h2>
+</div>
+
+</div>
+
+<div class="menu">
+
+<a th:href="@{/patient/list}">
+Manage Patients
+</a>
+
+<a th:href="@{/doctor/list}">
+Manage Doctors
+</a>
+
+<a th:href="@{/appointment/list}">
+Manage Appointments
+</a>
+
+<a th:href="@{/billing/list}">
+Billing
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

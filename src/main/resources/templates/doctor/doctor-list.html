@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Doctor List</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<h2>Doctor List</h2>
+
+<a th:href="@{/doctor/add}">
+Add Doctor
+</a>
+
+<form th:action="@{/doctor/search}" method="get">
+
+<input type="text"
+       name="keyword"
+       placeholder="Doctor Name">
+
+<button type="submit">
+Search
+</button>
+
+</form>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Specialization</th>
+<th>Experience</th>
+<th>Fee</th>
+<th>Slots</th>
+<th>Update</th>
+<th>Delete</th>
+</tr>
+
+<tr th:each="d : ${doctors}">
+
+<td th:text="${d.doctorId}"></td>
+<td th:text="${d.doctorName}"></td>
+<td th:text="${d.specialization}"></td>
+<td th:text="${d.experience}"></td>
+<td th:text="${d.consultationFee}"></td>
+<td th:text="${d.availableSlots}"></td>
+
+<td>
+<a th:href="@{/doctor/edit/{id}(id=${d.doctorId})}">
+Update
+</a>
+</td>
+
+<td>
+<a th:href="@{/doctor/delete/{id}(id=${d.doctorId})}">
+Delete
+</a>
+</td>
+
+</tr>
+
+</table>
+
+<br>
+
+<a th:href="@{/}">
+Return To Dashboard
+</a>
+
+</body>
+</html>

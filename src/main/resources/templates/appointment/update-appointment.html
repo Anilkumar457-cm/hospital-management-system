@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Update Appointment</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<h2>Update Appointment</h2>
+
+<form th:action="@{/appointment/update}"
+      th:object="${appointment}"
+      method="post">
+
+<input type="hidden"
+       th:field="*{appointmentId}">
+
+<input type="hidden"
+       th:field="*{tokenNumber}">
+
+<input type="hidden"
+       th:field="*{treatmentFee}">
+
+<label>Status</label>
+
+<select th:field="*{status}">
+<option value="Scheduled">Scheduled</option>
+<option value="Completed">Completed</option>
+<option value="Cancelled">Cancelled</option>
+</select>
+
+<br><br>
+
+<button type="submit">
+Update Appointment
+</button>
+
+</form>
+
+</body>
+</html>

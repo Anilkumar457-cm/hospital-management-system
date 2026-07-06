@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Billing List</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<h2>Billing Records</h2>
+
+<table>
+
+<tr>
+<th>Bill ID</th>
+<th>Patient</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+
+<tr th:each="bill : ${bills}">
+
+<td th:text="${bill.billId}"></td>
+
+<td th:text="${bill.patient != null ? bill.patient.patientName : 'N/A'}"></td>
+
+<td th:text="${bill.amount}"></td>
+
+<td th:text="${bill.paymentStatus}"></td>
+
+</tr>
+
+</table>
+
+<br>
+
+<h3>
+Total Revenue :
+₹ <span th:text="${totalRevenue}"></span>
+</h3>
+
+<br>
+
+<a th:href="@{/}">
+Return To Dashboard
+</a>
+
+</body>
+</html>
